@@ -5,7 +5,10 @@ import {
 } from "livekit-server-sdk";
 
 import { db } from "../config/firebase.js";
-import { verifyFirebaseToken } from "../middleware/authMiddleware.js";
+import {
+  verifyFirebaseToken,
+  requireVerifiedEmail,
+} from "../middleware/authMiddleware.js";
 
 import {
   startCall,
@@ -24,7 +27,7 @@ import {
 
 const router = express.Router();
 
-router.use(verifyFirebaseToken);
+router.use(verifyFirebaseToken, requireVerifiedEmail);
 
 const callSessions = db.collection("callSessions");
 const users = db.collection("users");

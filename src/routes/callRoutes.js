@@ -9,6 +9,7 @@ import {
 
 import {
   verifyFirebaseToken,
+  requireVerifiedEmail,
   requireHost,
 } from "../middleware/authMiddleware.js";
 
@@ -31,6 +32,7 @@ const router = express.Router();
 // active, authorized host account.
 router.use(
   verifyFirebaseToken,
+  requireVerifiedEmail,
   requireHost
 );
 
